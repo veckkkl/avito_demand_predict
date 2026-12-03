@@ -103,19 +103,6 @@ CatBoost: 1000 деревьев, `depth=6`, `learning_rate=0.1`. R² = 1 − MSE
 
 Данные и обученные модели в репозиторий не входят (см. `.gitignore`), ноутбуки воспроизводят их сами.
 
----
-
-## Как запустить
-
-1. Примите правила соревнования на Kaggle (вкладка **Rules**).
-2. Создайте API-токен: Kaggle → Settings → API → Create New Token.
-3. В Colab добавьте секрет `KAGGLE_API_TOKEN` (иконка 🔑 слева) и включите GPU (Среда выполнения → T4 GPU).
-4. Запустите ноутбуки по порядку — каждый сам скачивает данные:
-
-```python
-!pip install -q -U kaggle catboost
-import os
-from google.colab import userdata
 os.environ["KAGGLE_API_TOKEN"] = userdata.get("KAGGLE_API_TOKEN")
 
 !kaggle competitions download -c avito-demand-prediction -f train.csv
